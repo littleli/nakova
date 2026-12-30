@@ -1,5 +1,14 @@
 # Theme selector Linux validation
 
+## Hosted native validation
+
+The [hosted validation run](github-validation.md) passed the backend race suite
+and all eight Caddy HTTP/HTTPS suites on native Linux amd64 and arm64, including
+concurrent theme choices, cookie persistence, warm caches and configuration
+reloads. The following sections preserve the earlier local results.
+
+## Earlier local validation
+
 The theme unit tests and actual Caddy HTTP/HTTPS integration scenarios passed
 on Linux arm64 (native VM) and Linux amd64 (QEMU user-mode emulation).
 The executables used Go 1.27.3, Caddy 2.11.9, libgit2 1.9.0 and Git 2.47.3.

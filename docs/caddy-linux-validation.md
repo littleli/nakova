@@ -1,5 +1,15 @@
 # Caddy module Linux validation
 
+## Hosted native validation
+
+The [hosted validation run](github-validation.md) passed the module unit/race
+tests and all eight HTTP/HTTPS Caddy suites on native Linux amd64 and arm64.
+It includes cache ref updates, concurrent visitors, theme isolation, reloads,
+module removal/restoration and graceful shutdown. The local emulation limitation
+described below does not apply to these native hosted results.
+
+## Earlier local validation
+
 Tested Caddy 2.11.9 with Go 1.27.3, Debian libgit2 1.9.0 and Git 2.47.3.
 Linux arm64 ran natively in the existing Linux VM. Linux amd64 used QEMU
 user-mode emulation on that VM; these are not native amd64 hardware results.
@@ -94,7 +104,6 @@ the kernel CPU inventory as well as `uname` and the Go host architecture to
 reject accidental execution through arm64 user-mode emulation. This is an
 environment sanity check, not hardware attestation.
 
-The backend race suite now also requires named passing results and rejects
-sanitizer diagnostics even if the command returns zero. These preparations do
-not establish a native amd64 pass. A reachable test runner or hosted repository
-is still required before that result can be recorded.
+The backend race suite also requires named passing results and rejects
+sanitizer diagnostics even if the command returns zero. The hosted native
+amd64 run has now passed these checks; see the report linked above.

@@ -186,7 +186,7 @@ cgitrc compatibility layer. Optional cgit URL redirects can be a separate
 migration feature if existing installations need them.
 
 The recommended useful parity target is milestones 1–4, with cache work driven
-by measurements. Native Linux amd64 race validation remains a release gate
-requiring an accessible native runner; this research does not resolve that
-previous infrastructure gap. New backend features should also run on native
-Linux arm64 and through Caddy reload/concurrency and theme-isolation tests.
+by measurements. Native Linux amd64 and arm64 backend/cache and Caddy race
+validation has since passed in the [hosted workflow](github-validation.md).
+New backend features should continue to run on both native architectures and
+through Caddy reload/concurrency and theme-isolation tests.

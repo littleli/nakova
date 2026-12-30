@@ -126,10 +126,10 @@ estimate for other repositories.
 `tools/check-linux.sh` requires explicit passing cache/race tests, and
 `tools/check-git-parity.sh` requires the full-cgit cache audit. Existing native
 Linux amd64/arm64 CI definitions run these plus Caddy reload/concurrency tests.
-Local native macOS arm64 and Linux arm64 checks passed. Native Linux amd64 race
-execution still needs an accessible native runner; cross-compilation is not
-runtime validation. This checkout has no hosting remote, so no hosted CI run is
-claimed.
+Local native macOS arm64 and Linux arm64 checks passed. The
+[hosted native validation](github-validation.md) also passed the backend/cache
+race suite and all eight Caddy suites on Linux amd64 and arm64. These are native
+runner results, separate from the earlier local amd64 emulation experiments.
 
 Both local platforms also passed all eight Caddy suites: HTTP/HTTPS, minimal
 and highlighting-enabled binaries, each with normal and race instrumentation.

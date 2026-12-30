@@ -1,5 +1,9 @@
 # purego/libgit2 feasibility
 
+For current native Linux amd64/arm64 backend and Caddy race results, see the
+[hosted validation report](github-validation.md). The investigation below
+preserves the original feasibility work and local experiments.
+
 ## Current implementation
 
 The original feasibility investigation below has now been extended into a
@@ -195,5 +199,6 @@ leaks -quiet --nostacks --groupByType --atExit -- /tmp/nakova-lifetime \
   The Caddy module passed independent tests, race detection, vet and a real
   HTTP/reload/shutdown smoke test on macOS arm64 with Caddy 2.11.9. Its native
   runtime stays resident across overlapping configurations. Standalone packages
-  are built for four targets; GitHub workflow definitions have not run remotely
-  because this checkout has no hosting repository/remote configured.
+  are built for four targets. The project is now hosted at
+  [littleli/nakova](https://github.com/littleli/nakova), with native Linux CI
+  results recorded in the hosted validation report linked above.

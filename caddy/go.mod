@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/caddyserver/caddy/v2 v2.11.9
-	github.com/littleli/nakova v0.0.0-20261230025548-fc148a981fd5
+	github.com/littleli/nakova v0.1.0
 	go.uber.org/zap v1.28.0
 )
 

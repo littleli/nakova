@@ -25,8 +25,12 @@ type themeVisitor struct {
 // Retry replayable requests only for that transport failure. HTTP failures,
 // truncated bodies, incorrect content and sanitizer reports remain failures.
 func (v *themeVisitor) do(req *http.Request) (*http.Response, error) {
+	return reloadRequest(v.client, req)
+}
+
+func reloadRequest(client *http.Client, req *http.Request) (*http.Response, error) {
 	for attempt := 0; ; attempt++ {
-		response, err := v.client.Do(req)
+		response, err := client.Do(req)
 		if err == nil {
 			return response, nil
 		}
@@ -35,7 +39,7 @@ func (v *themeVisitor) do(req *http.Request) (*http.Response, error) {
 			return response, err
 		}
 		next := req.Clone(req.Context())
-		if v.client.Jar != nil {
+		if client.Jar != nil {
 			next.Header.Del("Cookie")
 		}
 		if req.GetBody != nil {

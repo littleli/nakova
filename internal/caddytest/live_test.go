@@ -472,12 +472,15 @@ func TestLiveReloadConcurrency(t *testing.T) {
 	}
 	load := func(data []byte) int {
 		t.Helper()
-		response, err := client.Post("http://"+admin+"/load", "application/json", bytes.NewReader(data))
+		response, err := postConfig(client, "http://"+admin+"/load", data)
 		if err != nil {
 			t.Fatal(err)
 		}
 		defer response.Body.Close()
-		body, _ := io.ReadAll(response.Body)
+		body, err := io.ReadAll(response.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
 		if response.StatusCode != 200 {
 			t.Logf("reload response (%d): %.500s", response.StatusCode, body)
 		}

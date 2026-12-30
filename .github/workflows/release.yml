@@ -74,7 +74,7 @@ jobs:
       NAKOVA_INSTALL_REF: ${{ inputs.version }}
       NAKOVA_EXPECT_VERSION: ${{ inputs.version }}
       NAKOVA_EXPECT_COMMIT: ${{ needs.packages.outputs.commit }}
-      NAKOVA_PACKAGE_DIR: ${{ runner.temp }}/release-assets
+      NAKOVA_PACKAGE_DIR: /tmp/nakova-release-assets
     steps:
       - uses: actions/checkout@v7.0.1
         with:

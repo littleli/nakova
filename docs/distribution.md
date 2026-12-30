@@ -74,6 +74,8 @@ Installed binaries serve actual HTTP requests; xcaddy builds also run the
 HTTP/HTTPS reload, ref-update and theme-isolation scenarios. Installation logs
 are retained as workflow artifacts. Fork PRs use the checkout-based tests;
 public installation jobs run after source is published to this repository.
+See the [public installation validation report](install-validation.md) for
+tested revisions, commands and native runner results.
 
 The workflow runs on pushes, pull requests or manual dispatch after the source
 is hosted in GitHub. `.github/workflows/release.yml` accepts a version on manual

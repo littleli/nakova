@@ -1,5 +1,8 @@
 # Hosted native Linux validation
 
+For subsequent canonical module-path and public `go install`/xcaddy checks,
+see the [installation validation report](install-validation.md).
+
 The [Validate workflow](https://github.com/littleli/nakova/actions/runs/52664601890)
 completed successfully on 2026-12-30 for source commit
 [`7126148b06356082313831ad54ea0874c5b24548`](https://github.com/littleli/nakova/commit/7126148b06356082313831ad54ea0874c5b24548).

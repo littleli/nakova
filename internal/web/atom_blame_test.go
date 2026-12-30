@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"nakova/themes"
+	"github.com/littleli/nakova/themes"
 )
 
 func TestBlameViewsAndThemes(t *testing.T) {

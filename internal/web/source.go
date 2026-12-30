@@ -9,7 +9,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 const MaxHighlightBytes = 128 << 10

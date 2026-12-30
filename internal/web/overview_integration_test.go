@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 // Reuse the read-only, full cgit fixture used by the hunk/archive audits.

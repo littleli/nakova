@@ -16,8 +16,8 @@ import (
 	"syscall"
 	"time"
 
-	"nakova/internal/git"
-	"nakova/internal/web"
+	"github.com/littleli/nakova/internal/git"
+	"github.com/littleli/nakova/internal/web"
 )
 
 func main() {

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	"nakova/themes"
+	"github.com/littleli/nakova/themes"
 )
 
 func TestSyntaxHighlighting(t *testing.T) {

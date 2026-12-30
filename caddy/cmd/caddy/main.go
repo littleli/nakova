@@ -3,7 +3,7 @@ package main
 import (
 	caddycmd "github.com/caddyserver/caddy/v2/cmd"
 	_ "github.com/caddyserver/caddy/v2/modules/standard"
-	_ "nakova/caddy"
+	_ "github.com/littleli/nakova/caddy"
 )
 
 func main() { caddycmd.Main() }

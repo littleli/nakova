@@ -11,7 +11,7 @@ import (
 	"os"
 	"time"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 type limitedWriter struct {

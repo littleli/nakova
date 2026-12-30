@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"time"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 func (s *Server) diffOptions(w http.ResponseWriter, r *http.Request, v *View) (git.DiffOptions, bool) {

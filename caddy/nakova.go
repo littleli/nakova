@@ -16,8 +16,8 @@ import (
 	"github.com/caddyserver/caddy/v2/modules/caddyhttp"
 	"go.uber.org/zap"
 
-	"nakova/internal/git"
-	"nakova/internal/web"
+	"github.com/littleli/nakova/internal/git"
+	"github.com/littleli/nakova/internal/web"
 )
 
 func init() {

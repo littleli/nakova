@@ -10,7 +10,7 @@ import (
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/text"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 func renderMarkdown(ctx context.Context, repo Repository, commit string, source []byte) (template.HTML, error) {

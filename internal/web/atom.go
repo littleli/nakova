@@ -12,7 +12,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 const MaxFeedEntries = 20

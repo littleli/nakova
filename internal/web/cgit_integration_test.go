@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 // Opt-in audit of the supplied real repository. Ordinary CI keeps using the

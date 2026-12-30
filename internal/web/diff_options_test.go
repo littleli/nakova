@@ -14,8 +14,8 @@ import (
 	"strings"
 	"testing"
 
-	"nakova/internal/git"
-	"nakova/themes"
+	"github.com/littleli/nakova/internal/git"
+	"github.com/littleli/nakova/themes"
 )
 
 func diffSite(t *testing.T) (*siteFixture, string, string) {

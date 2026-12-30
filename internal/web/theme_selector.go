@@ -2,7 +2,7 @@ package web
 
 import (
 	"mime"
-	"nakova/themes"
+	"github.com/littleli/nakova/themes"
 	"net/http"
 	"net/url"
 	"strings"

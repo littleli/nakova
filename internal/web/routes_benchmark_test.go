@@ -8,7 +8,7 @@ import (
 	"os"
 	"testing"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 // NAKOVA_BENCH_REPO selects a read-only real repository fixture. Cold/warm

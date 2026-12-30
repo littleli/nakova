@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 func TestCachedRoutesTrackRefUpdates(t *testing.T) {

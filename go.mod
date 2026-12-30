@@ -1,4 +1,4 @@
-module nakova
+module github.com/littleli/nakova
 
 go 1.25.0
 

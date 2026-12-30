@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 const HistoryPageSize = 50

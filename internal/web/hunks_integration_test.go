@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	"html"
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 	"os"
 	"os/exec"
 	"path/filepath"

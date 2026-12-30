@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 func main() {

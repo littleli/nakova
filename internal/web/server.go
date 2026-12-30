@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 const MaxDisplayBytes = 1 << 20

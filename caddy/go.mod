@@ -1,11 +1,11 @@
-module nakova/caddy
+module github.com/littleli/nakova/caddy
 
 go 1.27.0
 
 require (
 	github.com/caddyserver/caddy/v2 v2.11.9
 	go.uber.org/zap v1.28.0
-	nakova v0.0.0
+	github.com/littleli/nakova v0.0.0
 )
 
 require (
@@ -174,4 +174,4 @@ require (
 	howett.net/plist v1.0.1 // indirect
 )
 
-replace nakova => ..
+replace github.com/littleli/nakova => ..

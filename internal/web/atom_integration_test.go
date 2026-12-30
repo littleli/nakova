@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 func TestFullCgitAtom(t *testing.T) {

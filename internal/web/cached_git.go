@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"nakova/internal/git"
+	"github.com/littleli/nakova/internal/git"
 )
 
 var errHistoryStateChanged = errors.New("repository ancestry changed during cache load")

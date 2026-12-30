@@ -57,8 +57,9 @@ it cannot claim to validate unpublished tags for a new version.
 
 ## Failure recovery
 
-Release runs are serialized and never automatically cancelled by a newer release
-request. There are no force pushes, tag rewrites or published-asset overwrites.
+Release runs share one concurrency group; a newer request does not cancel an
+active release. Submit one version at a time. There are no force pushes, tag
+rewrites or published-asset overwrites.
 
 - Before tagging: fix the source failure and start a new run. If the default
   branch advanced during source checks, rerun from its new head.
@@ -97,3 +98,25 @@ tagging, partial-release recovery, concurrent main changes, immutable tag object
 validation-only behavior, checksum failures and failed draft uploads. A workflow
 contract test requires both native validation matrices and the publication
 `needs` gates. `actionlint` checks workflow syntax and expressions.
+
+## Automation validation
+
+Automation commit `1c4ce6643b24b41604e1aaaf296a7f7743d30ea2` passed
+[normal CI](https://github.com/littleli/nakova/actions/runs/52733422741), including
+all 12 coordinator/contract tests and native backend/Caddy regression checks.
+
+The [validation-only rehearsal](https://github.com/littleli/nakova/actions/runs/52733477427)
+against the existing v0.1.0 tags also passed:
+
+- Native amd64/arm64 source, cache/Caddy race and full-history parity gates.
+- Read-only verification of the existing root and companion tag objects.
+- Rebuilding all eight archives and verifying both checksum manifests.
+- Exact tagged Go and xcaddy installations, both Linux archive profiles, and
+  HTTP/HTTPS reload/ref-update/theme-isolation checks on each architecture.
+- Final unchanged-release verification; the publish job was skipped.
+
+Release ID `503386971`, both annotated tag objects, and all ten published asset
+names, sizes and SHA256 digests remained unchanged. No new release was created.
+Tag-creation and publication failure paths were exercised using temporary bare
+Git remotes and mocked GitHub responses; this hosted rehearsal intentionally
+used non-publishing mode.

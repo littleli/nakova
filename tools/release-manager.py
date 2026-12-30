@@ -81,6 +81,18 @@ def release_info(repository, version):
     return json.loads(data) if data else None
 
 
+def await_release(repository, version, published=False):
+    # GitHub's release listing can briefly lag a successful create/edit.
+    # Retry only visibility, never checksum, tag or upload failures.
+    for attempt in range(6):
+        release = release_info(repository, version)
+        if release is not None and (not published or not release["draft"]):
+            return release
+        if attempt < 5:
+            time.sleep(min(2 ** attempt, 8))
+    raise ValueError("GitHub release is not visible yet; retry failed jobs with the original artifacts")
+
+
 def release_snapshot(release):
     if release is None:
         return None
@@ -268,17 +280,15 @@ Root source: `{state['root_sha']}`. Caddy source: `{state['caddy_sha']}`.
         note_file.write_text(notes)
         if release is None:
             run("gh", "release", "create", version, "--repo", repo, "--verify-tag", "--draft", "--target", state["root_sha"], "--title", "Nakova " + version, "--notes-file", str(note_file))
-            release = release_info(repo, version)
+            release = await_release(repo, version)
         existing = verify_uploaded(release, files, False)
         for name in sorted(set(files) - existing):
             run("gh", "release", "upload", version, str(files[name]), "--repo", repo)
-        verify_uploaded(release_info(repo, version), files, True)
+        verify_uploaded(await_release(repo, version), files, True)
         verify_tags(state)
         prerelease = "-" in version
         run("gh", "release", "edit", version, "--repo", repo, "--notes-file", str(note_file), "--draft=false", "--prerelease=" + str(prerelease).lower(), "--latest=" + str(not prerelease).lower())
-        published = release_info(repo, version)
-        if published["draft"]:
-            raise ValueError("Release is still a draft")
+        published = await_release(repo, version, published=True)
         verify_uploaded(published, files, True)
 
 

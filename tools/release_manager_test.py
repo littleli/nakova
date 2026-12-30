@@ -222,19 +222,34 @@ class Releases(unittest.TestCase):
                 manager.publish(state, self.assets)
         api.assert_not_called()
 
+    def test_release_visibility_wait_is_bounded(self):
+        release = {"draft": True}
+        with patch.object(manager, "release_info", side_effect=[None, None, release]) as api, patch.object(manager.time, "sleep") as sleep:
+            self.assertEqual(manager.await_release("littleli/nakova", "v0.2.0"), release)
+            self.assertEqual(api.call_count, 3)
+            self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 2])
+        with patch.object(manager, "release_info", return_value=None) as api, patch.object(manager.time, "sleep"):
+            with self.assertRaises(ValueError):
+                manager.await_release("littleli/nakova", "v0.2.0")
+            self.assertEqual(api.call_count, 6)
+        with patch.object(manager, "release_info", side_effect=[release, {"draft": False}]), patch.object(manager.time, "sleep"):
+            self.assertFalse(manager.await_release("littleli/nakova", "v0.2.0", published=True)["draft"])
+
     def test_upload_failure_never_publishes_and_retry_resumes(self):
         state = self.tagged()
         self.make_assets()
         release = None
         calls = []
         fail_once = True
+        invisible_reads = 0
         def github(*args, **kwargs):
-            nonlocal release, fail_once
+            nonlocal release, fail_once, invisible_reads
             if args[0] != "gh":
                 return self.original_run(*args, **kwargs)
             calls.append(args)
             if args[1:3] == ("release", "create"):
                 release = {"id": 1, "draft": True, "tag_name": "v0.2.0", "assets": []}
+                invisible_reads = 2
             elif args[1:3] == ("release", "upload"):
                 if release["assets"] and fail_once:
                     fail_once = False
@@ -245,7 +260,13 @@ class Releases(unittest.TestCase):
                 self.assertEqual(len(release["assets"]), 10)
                 release["draft"] = False
             return ""
-        with patch.object(manager, "run", side_effect=github), patch.object(manager, "release_info", side_effect=lambda *a: copy.deepcopy(release)):
+        def observe(*args):
+            nonlocal invisible_reads
+            if invisible_reads:
+                invisible_reads -= 1
+                return None
+            return copy.deepcopy(release)
+        with patch.object(manager, "run", side_effect=github), patch.object(manager, "release_info", side_effect=observe), patch.object(manager.time, "sleep"):
             with self.assertRaises(subprocess.CalledProcessError):
                 manager.publish(state, self.assets)
             self.assertTrue(release["draft"])

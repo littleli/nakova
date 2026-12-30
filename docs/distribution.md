@@ -5,7 +5,7 @@
 Install the published standalone command with Go 1.25+:
 
 ```sh
-go install github.com/littleli/nakova/cmd/nakova@latest
+go install github.com/littleli/nakova/cmd/nakova@v0.1.0
 ```
 
 For syntax highlighting, add `-tags=highlight` to `go install` and enable
@@ -35,8 +35,8 @@ The example binds to loopback for use with a reverse proxy.
 ## Release packages
 
 ```sh
-sh tools/release.sh 0.1.0
-# or: make release VERSION=0.1.0
+sh tools/release.sh v0.1.0
+# or: make release VERSION=v0.1.0
 ```
 
 This builds stripped executables for Linux and macOS on amd64 and arm64,
@@ -46,8 +46,10 @@ example and native-dependency note. It also writes a SHA256 checksum manifest.
 The version appears in `nakova -version` without loading libgit2.
 
 Default executables omit the optional lexer engine. Use
-`NAKOVA_BUILD_TAGS=highlight sh tools/release.sh VERSION OUTPUT_DIRECTORY` for
-highlighting-enabled packages, then enable `-highlight` at runtime. Both build
+`NAKOVA_BUILD_TAGS=highlight NAKOVA_PACKAGE_SUFFIX=-highlight sh tools/release.sh VERSION OUTPUT_DIRECTORY`
+for highlighting-enabled packages, then enable `-highlight` at runtime. The
+package suffix distinguishes the archives while both profiles report the same
+software version. Both build
 profiles keep the same native libgit2 requirement and template/theme contract.
 
 Packages are built locally. The script does not sign executables, publish a
@@ -77,10 +79,16 @@ public installation jobs run after source is published to this repository.
 See the [public installation validation report](install-validation.md) for
 tested revisions, commands and native runner results.
 
-The workflow runs on pushes, pull requests or manual dispatch after the source
-is hosted in GitHub. `.github/workflows/release.yml` accepts a version on manual
-dispatch and uploads packages as workflow artifacts. It does not publish a
-GitHub Release or require write access to repository contents.
+The validation workflow runs on branch pushes, pull requests and manual
+dispatch. `.github/workflows/release.yml` accepts an existing version tag such
+as `v0.1.0` on manual dispatch. The root tag must be `v0.1.0` and the nested
+module tag `caddy/v0.1.0`; Caddy pins the released root version in its `go.mod`.
+The workflow builds both archive profiles from the root tag, verifies checksums,
+and installs both modules by version on native Linux amd64 and arm64. It also
+runs the released Linux archives, checking their version, source commit, HTTP
+responses, themes and highlighting. These checks use fresh module caches and
+no local replacements. The workflow retains binaries and logs as artifacts;
+publishing a GitHub Release is a separate step after validation.
 
 Workflow runs and downloadable artifacts are available under
 [GitHub Actions](https://github.com/littleli/nakova/actions).

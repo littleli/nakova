@@ -14,6 +14,21 @@ highlighting. The interface works without JavaScript.
 Linux and macOS are supported on amd64 and arm64. Linux builds require glibc.
 Working repositories, bare repositories and linked worktrees are supported.
 
+## Download
+
+Download [v0.1.0 binaries and checksums](https://github.com/littleli/nakova/releases/tag/v0.1.0)
+for Linux or macOS on amd64 or arm64. Extract the archive for your platform and
+run its `nakova` executable. For example, on Linux amd64:
+
+```sh
+tar -xzf nakova_v0.1.0_linux_amd64.tar.gz
+cd nakova_v0.1.0_linux_amd64
+./nakova -repo project=/path/to/project
+```
+
+Archives with `-highlight` in the name include syntax highlighting; enable it
+with `-highlight`. All binaries require libgit2 1.9.x to be installed separately.
+
 ## Build and run
 
 Clone the project, then build and start the server:
@@ -42,7 +57,7 @@ Stop the server with Ctrl+C or SIGTERM.
 With Go and libgit2 installed:
 
 ```sh
-go install github.com/littleli/nakova/cmd/nakova@latest
+go install github.com/littleli/nakova/cmd/nakova@v0.1.0
 nakova -repo project=/path/to/project
 ```
 
@@ -145,7 +160,7 @@ CGO_ENABLED=0 go build -tags=highlight -o bin/nakova ./cmd/nakova
 
 Visitors can switch between highlighted and plain text in file and blame views.
 For a Go installation, use
-`go install -tags=highlight github.com/littleli/nakova/cmd/nakova@latest`, then
+`go install -tags=highlight github.com/littleli/nakova/cmd/nakova@v0.1.0`, then
 start `nakova` with `-highlight`.
 
 ## Caddy
@@ -155,7 +170,7 @@ Nakova:
 
 ```sh
 go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7
-xcaddy build v2.11.9 --with github.com/littleli/nakova/caddy@latest
+xcaddy build v2.11.9 --with github.com/littleli/nakova/caddy@v0.1.0
 ```
 
 Edit the repository paths in the [example Caddyfile](caddy/Caddyfile.example),

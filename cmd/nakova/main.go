@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"syscall"
 	"time"
@@ -28,6 +29,16 @@ func main() {
 }
 
 var version = "dev"
+
+func buildVersion() string {
+	if version != "dev" {
+		return version
+	}
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	return version
+}
 
 func run() error {
 	showVersion := flag.Bool("version", false, "print build version and exit")
@@ -48,7 +59,7 @@ func run() error {
 	flag.Func("description", "repository description as name=text; repeat per repository", repositoryOption("description", descriptions))
 	flag.Parse()
 	if *showVersion {
-		fmt.Fprintln(os.Stdout, version)
+		fmt.Fprintln(os.Stdout, buildVersion())
 		return nil
 	}
 	if len(specs) == 0 || flag.NArg() != 0 {

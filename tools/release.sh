@@ -9,6 +9,12 @@ release_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$release_root"
 release_out=${2:-dist}
 release_tags=${NAKOVA_BUILD_TAGS:-}
+release_suffix=${NAKOVA_PACKAGE_SUFFIX:-}
+case "$release_suffix" in
+    ''|-highlight) ;;
+    *) printf 'NAKOVA_PACKAGE_SUFFIX must be empty or -highlight.\n' >&2; exit 1 ;;
+esac
+package_prefix="nakova_${version}${release_suffix}"
 mkdir -p "$release_out"
 release_out=$(CDPATH= cd -- "$release_out" && pwd)
 release_stage=$(mktemp -d)
@@ -17,7 +23,7 @@ trap 'rm -rf "$release_stage"' EXIT HUP INT TERM
 for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64; do
     target_os=${target%/*}
     target_arch=${target#*/}
-    package="nakova_${version}_${target_os}_${target_arch}"
+    package="${package_prefix}_${target_os}_${target_arch}"
     mkdir -p "$release_stage/$package/examples" "$release_stage/$package/theme-default" "$release_stage/$package/caddy"
     CGO_ENABLED=0 GOOS="$target_os" GOARCH="$target_arch" go build -tags "$release_tags" -trimpath \
         -ldflags "-s -w -X main.version=$version" -o "$release_stage/$package/nakova" ./cmd/nakova
@@ -42,9 +48,9 @@ done
 (
     cd "$release_out"
     if command -v sha256sum >/dev/null 2>&1; then
-        sha256sum nakova_"$version"_*.tar.gz > "nakova_${version}_checksums.txt"
+        sha256sum "${package_prefix}"_*.tar.gz > "${package_prefix}_checksums.txt"
     else
-        shasum -a 256 nakova_"$version"_*.tar.gz > "nakova_${version}_checksums.txt"
+        shasum -a 256 "${package_prefix}"_*.tar.gz > "${package_prefix}_checksums.txt"
     fi
 )
 printf 'Built release packages in %s\n' "$release_out"

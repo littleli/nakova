@@ -1,40 +1,158 @@
-name: Validate release artifacts
+name: Release
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: Published Go module version, for example v0.1.0
+        description: New Go module version, for example v0.1.1
         required: true
         type: string
+      validate_only:
+        description: Revalidate existing tags without creating tags or publishing
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: nakova-release
+  cancel-in-progress: false
 jobs:
+  plan:
+    name: Plan immutable module release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
+      root_sha: ${{ steps.plan.outputs.root_sha }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_BRANCH: ${{ github.event.repository.default_branch }}
+      VALIDATE_ONLY: ${{ inputs.validate_only && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require default-branch dispatch
+        run: test "$GITHUB_REF" = "refs/heads/$RELEASE_BRANCH"
+      - name: Test release coordinator and failure recovery
+        run: python3 -m unittest discover -s tools -p 'release_manager_test.py' -v
+      - name: Select or resume immutable release sources
+        id: plan
+        run: |
+          python3 tools/release-manager.py plan --version "$RELEASE_VERSION" \
+            --repository "$GITHUB_REPOSITORY" --branch "$RELEASE_BRANCH" \
+            --validate-only "$VALIDATE_ONLY" --output "$RUNNER_TEMP/plan.json" --github-output
+  candidate:
+    name: Source and race checks (${{ matrix.arch }})
+    needs: plan
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+            machine: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            machine: aarch64
+    runs-on: ${{ matrix.runner }}
+    container: golang:1.27.3-trixie
+    defaults:
+      run:
+        shell: bash
+        working-directory: source
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.root_sha }}
+          path: source
+          persist-credentials: false
+      - name: Trust checked-out source
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE/source"
+      - name: Install native test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends git libgit2-dev pkg-config curl
+      - name: Verify native runner architecture
+        run: |
+          uname -sm
+          go version
+          test "$(uname -m)" = "${{ matrix.machine }}"
+          test "$(go env GOHOSTARCH)" = "${{ matrix.arch }}"
+          if [ "${{ matrix.arch }}" = amd64 ]; then grep -m 1 '^vendor_id[[:space:]]*:' /proc/cpuinfo; fi
+      - name: Backend, cache, ABI and race checks
+        run: sh tools/check-linux.sh 2>&1 | tee validation-release-source.log
+      - name: Caddy reload, theme isolation and race checks
+        run: sh tools/check-caddy.sh 2>&1 | tee validation-release-caddy.log
+      - name: Full-history Git parity
+        timeout-minutes: 25
+        run: sh tools/check-git-parity.sh 2>&1 | tee validation-release-parity.log
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: release-source-${{ matrix.arch }}
+          path: source/validation-*.log
+          if-no-files-found: ignore
+          retention-days: 30
+  tags:
+    name: Tag core and pin/tag Caddy
+    needs: [plan, candidate]
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container: golang:1.27.3-trixie
+    defaults:
+      run:
+        shell: bash
+        working-directory: source
+    outputs:
+      plan: ${{ steps.tags.outputs.plan }}
+      root_sha: ${{ steps.tags.outputs.root_sha }}
+      caddy_sha: ${{ steps.tags.outputs.caddy_sha }}
+    env:
+      GOTOOLCHAIN: local
+      RELEASE_PLAN: ${{ needs.plan.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: automation
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.plan.outputs.root_sha }}
+          fetch-depth: 0
+          path: source
+      - name: Install coordinator runtime
+        run: apt-get update && apt-get install -y --no-install-recommends python3
+      - name: Trust checked-out source
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE/source"
+      - name: Create or verify immutable tags and update Caddy dependency
+        id: tags
+        run: |
+          python3 "$GITHUB_WORKSPACE/automation/tools/release-manager.py" tags \
+            --output /tmp/tagged-plan.json --github-output
   packages:
     name: Build tagged release binaries
+    needs: [plan, candidate, tags]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     container: golang:1.27.3-trixie
     defaults:
       run:
         shell: bash
-    outputs:
-      commit: ${{ steps.source.outputs.commit }}
     env:
       GOTOOLCHAIN: local
       RELEASE_VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: refs/tags/${{ inputs.version }}
+          ref: ${{ needs.tags.outputs.root_sha }}
           persist-credentials: false
       - name: Trust checked-out workspace
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - name: Verify release refs and record source
-        id: source
-        run: |
-          printf '%s\n' "$RELEASE_VERSION" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
-          git ls-remote --exit-code origin "refs/tags/caddy/$RELEASE_VERSION"
-          printf 'commit=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Build minimal and highlighting archives
         run: |
           sh tools/release.sh "$RELEASE_VERSION"
@@ -52,7 +170,7 @@ jobs:
           retention-days: 30
   install:
     name: Tagged installs and archives (${{ matrix.arch }})
-    needs: packages
+    needs: [plan, tags, packages]
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -73,12 +191,12 @@ jobs:
       GOTOOLCHAIN: local
       NAKOVA_INSTALL_REF: ${{ inputs.version }}
       NAKOVA_EXPECT_VERSION: ${{ inputs.version }}
-      NAKOVA_EXPECT_COMMIT: ${{ needs.packages.outputs.commit }}
+      NAKOVA_EXPECT_COMMIT: ${{ needs.tags.outputs.root_sha }}
       NAKOVA_PACKAGE_DIR: /tmp/nakova-release-assets
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: refs/tags/${{ inputs.version }}
+          ref: ${{ needs.tags.outputs.root_sha }}
           persist-credentials: false
       - name: Trust checked-out workspace
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -109,3 +227,55 @@ jobs:
           path: validation-release.log
           if-no-files-found: ignore
           retention-days: 30
+  publish:
+    name: Publish only validated assets
+    needs: [plan, candidate, tags, packages, install]
+    if: ${{ !inputs.validate_only }}
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_PLAN: ${{ needs.tags.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: automation
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.tags.outputs.root_sha }}
+          fetch-depth: 0
+          path: source
+          persist-credentials: false
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: nakova-release
+          path: release-assets
+      - name: Verify tags and checksums, upload draft assets, then publish
+        working-directory: source
+        run: python3 ../automation/tools/release-manager.py publish --assets ../release-assets
+  rehearsal:
+    name: Verify existing release stayed unchanged
+    needs: [plan, candidate, tags, packages, install]
+    if: ${{ inputs.validate_only }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_PLAN: ${{ needs.tags.outputs.plan }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: automation
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.tags.outputs.root_sha }}
+          fetch-depth: 0
+          path: source
+          persist-credentials: false
+      - name: Verify immutable refs and published asset snapshot
+        working-directory: source
+        run: python3 ../automation/tools/release-manager.py verify

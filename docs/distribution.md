@@ -85,15 +85,16 @@ See the [public installation validation report](install-validation.md) for
 tested revisions, commands and native runner results.
 
 The validation workflow runs on branch pushes, pull requests and manual
-dispatch. `.github/workflows/release.yml` accepts an existing version tag such
-as `v0.1.0` on manual dispatch. The root tag must be `v0.1.0` and the nested
-module tag `caddy/v0.1.0`; Caddy pins the released root version in its `go.mod`.
-The workflow builds both archive profiles from the root tag, verifies checksums,
-and installs both modules by version on native Linux amd64 and arm64. It also
-runs the released Linux archives, checking their version, source commit, HTTP
-responses, themes and highlighting. These checks use fresh module caches and
-no local replacements. The workflow retains binaries and logs as artifacts;
-publishing a GitHub Release is a separate step after validation.
+dispatch. The [Release workflow](../.github/workflows/release.yml) accepts a new
+version on manual dispatch. It validates the selected source on native amd64
+and arm64, creates the root tag, updates Caddy's versioned core dependency and
+creates its nested module tag. It then builds both archive profiles, validates
+exact tagged `go install` and xcaddy installations and the Linux archives on
+both native architectures, and publishes only after all checks pass.
+
+Use validation-only mode to recheck an existing tagged version without changing
+its tags or release. See the [release guide](releasing.md) for commands, retry
+behavior and permissions.
 
 Workflow runs and downloadable artifacts are available under
 [GitHub Actions](https://github.com/littleli/nakova/actions).

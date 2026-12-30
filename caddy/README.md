@@ -9,7 +9,7 @@ Use Go 1.27+ and libgit2 1.9.x. To build Caddy with the published Nakova module:
 
 ```sh
 go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7
-xcaddy build v2.11.9 --with github.com/littleli/nakova/caddy@v0.1.0
+xcaddy build v2.11.9 --with github.com/littleli/nakova/caddy@latest
 ./caddy list-modules
 ```
 
@@ -69,7 +69,7 @@ For a highlighting-enabled executable:
 
 ```sh
 XCADDY_GO_BUILD_FLAGS='-tags=highlight' xcaddy build v2.11.9 \
-  --with github.com/littleli/nakova/caddy@v0.1.0
+  --with github.com/littleli/nakova/caddy@latest
 ```
 
 Then add `highlight true` to your Nakova configuration.

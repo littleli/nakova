@@ -16,13 +16,14 @@ Working repositories, bare repositories and linked worktrees are supported.
 
 ## Download
 
-Download [v0.1.0 binaries and checksums](https://github.com/littleli/nakova/releases/tag/v0.1.0)
+Download [binaries and checksums](https://github.com/littleli/nakova/releases/latest)
 for Linux or macOS on amd64 or arm64. Extract the archive for your platform and
-run its `nakova` executable. For example, on Linux amd64:
+run its `nakova` executable. For example, on Linux amd64, replace `VERSION`
+with the downloaded release label:
 
 ```sh
-tar -xzf nakova_v0.1.0_linux_amd64.tar.gz
-cd nakova_v0.1.0_linux_amd64
+tar -xzf nakova_VERSION_linux_amd64.tar.gz
+cd nakova_VERSION_linux_amd64
 ./nakova -repo project=/path/to/project
 ```
 
@@ -57,7 +58,7 @@ Stop the server with Ctrl+C or SIGTERM.
 With Go and libgit2 installed:
 
 ```sh
-go install github.com/littleli/nakova/cmd/nakova@v0.1.0
+go install github.com/littleli/nakova/cmd/nakova@latest
 nakova -repo project=/path/to/project
 ```
 
@@ -160,7 +161,7 @@ CGO_ENABLED=0 go build -tags=highlight -o bin/nakova ./cmd/nakova
 
 Visitors can switch between highlighted and plain text in file and blame views.
 For a Go installation, use
-`go install -tags=highlight github.com/littleli/nakova/cmd/nakova@v0.1.0`, then
+`go install -tags=highlight github.com/littleli/nakova/cmd/nakova@latest`, then
 start `nakova` with `-highlight`.
 
 ## Caddy
@@ -170,7 +171,7 @@ Nakova:
 
 ```sh
 go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7
-xcaddy build v2.11.9 --with github.com/littleli/nakova/caddy@v0.1.0
+xcaddy build v2.11.9 --with github.com/littleli/nakova/caddy@latest
 ```
 
 Edit the repository paths in the [example Caddyfile](caddy/Caddyfile.example),
@@ -207,3 +208,5 @@ make release VERSION=0.1.0
 Packages and checksums are written to `dist/`. See the
 [build and installation guide](docs/distribution.md) for package contents and
 service setup.
+
+To publish a release, follow the [release guide](docs/releasing.md).

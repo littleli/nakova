@@ -10,6 +10,15 @@ concurrency:
   group: validate-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  release-automation:
+    name: Release coordinator failure and recovery tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tools -p 'release_manager_test.py' -v
   linux:
     name: Linux ${{ matrix.arch }} cache and Caddy race validation
     timeout-minutes: 45

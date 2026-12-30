@@ -5,3 +5,4 @@ external/
 validation-*.log
 /go.work
 /go.work.sum
+__pycache__/

@@ -2,6 +2,18 @@
 
 ## Standalone build
 
+Install the published standalone command with Go 1.25+:
+
+```sh
+go install github.com/littleli/nakova/cmd/nakova@latest
+```
+
+For syntax highlighting, add `-tags=highlight` to `go install` and enable
+`-highlight` at runtime. See the [Caddy guide](../caddy/README.md) for installation
+through xcaddy. Both installation methods require libgit2 1.9.x at runtime.
+
+To build a source checkout:
+
 ```sh
 make build
 ./bin/nakova -version
@@ -53,6 +65,15 @@ server. A separate
 job cross-builds all four standalone packages and verifies their checksums.
 Both native Linux jobs also run the pinned full-cgit-history hunk parity gate
 through `tools/check-git-parity.sh`; skips and missing tests fail that step.
+
+On pushes and manual dispatch, additional native amd64/arm64 jobs run
+`tools/check-install.sh` from outside the checkout with a fresh module cache and
+no workspace. They install the published standalone command and build Caddy with
+xcaddy at the exact pushed revision, for minimal and highlighting profiles.
+Installed binaries serve actual HTTP requests; xcaddy builds also run the
+HTTP/HTTPS reload, ref-update and theme-isolation scenarios. Installation logs
+are retained as workflow artifacts. Fork PRs use the checkout-based tests;
+public installation jobs run after source is published to this repository.
 
 The workflow runs on pushes, pull requests or manual dispatch after the source
 is hosted in GitHub. `.github/workflows/release.yml` accepts a version on manual

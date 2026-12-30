@@ -24,7 +24,7 @@ linux-check:
 	podman run --rm nakova-linux-check
 
 caddy:
-	cd caddy && CGO_ENABLED=0 go build -o ../bin/caddy-nakova ./cmd/caddy
+	sh tools/build-caddy.sh
 
 release:
 	sh tools/release.sh $(VERSION)

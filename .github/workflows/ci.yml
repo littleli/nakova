@@ -72,3 +72,43 @@ jobs:
         with:
           name: nakova-packages
           path: dist/*
+  install:
+    name: Public Go and xcaddy installs (${{ matrix.arch }})
+    # Versioned module installs must use a revision published in this repository.
+    # Fork PRs still run the checkout-based backend and Caddy suites above.
+    if: github.event_name != 'pull_request'
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    container: golang:1.27.3-trixie
+    defaults:
+      run:
+        shell: bash
+    env:
+      GOTOOLCHAIN: local
+      NAKOVA_INSTALL_REF: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Trust checked-out workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Install native test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends git libgit2-dev pkg-config curl
+      - name: Public installs and actual HTTP/reload checks
+        run: sh tools/check-install.sh 2>&1 | tee validation-install.log
+      - name: Upload installation log
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: validation-install-${{ matrix.arch }}
+          path: validation-install.log
+          if-no-files-found: ignore
+          retention-days: 14

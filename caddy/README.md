@@ -5,18 +5,17 @@ HTTP browser as the standalone server, leaving routing, TLS, authentication and
 socket lifecycle to Caddy. Caddy dependencies do not enter the standalone
 Nakova module.
 
-Build the included Caddy command from the source checkout with Go 1.27+ and
-libgit2 1.9.x installed. Standalone binary bundles contain this guide and the
-configuration example, not the Caddy build sources:
+Use Go 1.27+ and libgit2 1.9.x. To build Caddy with the published Nakova module:
 
 ```sh
-cd caddy
-CGO_ENABLED=0 go build -o ../bin/caddy-nakova ./cmd/caddy
-cd ..
-./bin/caddy-nakova run --config caddy/Caddyfile.example --adapter caddyfile
+go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7
+xcaddy build v2.11.9 --with github.com/littleli/nakova/caddy@latest
+./caddy list-modules
 ```
 
-Edit the repository path in the example first. A minimal configuration is:
+The module list should include `http.handlers.nakova`. Save a Caddyfile with
+your repository paths, then run `./caddy run --config /path/to/Caddyfile --adapter caddyfile`.
+A minimal configuration is:
 
 ```caddyfile
 http://localhost:8098 {
@@ -66,10 +65,21 @@ overlapping configurations do not share native repository handles. Cleanup does
 not unload native code underneath old requests. This also avoids the unloading
 effect identified in the feasibility investigation.
 
-The module path is currently local (`nakova/caddy`, replacing `nakova => ..`).
-The included command builds directly from this checkout; a public `xcaddy
---with` install path needs a real repository module path when the project is
-published.
+For a highlighting-enabled executable:
+
+```sh
+XCADDY_GO_BUILD_FLAGS='-tags=highlight' xcaddy build v2.11.9 \
+  --with github.com/littleli/nakova/caddy@latest
+```
+
+Then add `highlight true` to your Nakova configuration.
+
+To build the current source checkout, run `make caddy` from its root. This
+produces `bin/caddy-nakova`, which you can run with `caddy/Caddyfile.example`
+after editing its repository paths. The source build and checks use a temporary
+Go workspace to include your local core changes. For manual development across
+both modules, run `go work init . ./caddy` at the repository root. Published
+installations use the versioned core dependency and need no local replacements.
 
 Run the optional module's integration, race, Caddyfile, real HTTP, reload and
 shutdown checks from the project root:

@@ -4,8 +4,8 @@ go 1.27.0
 
 require (
 	github.com/caddyserver/caddy/v2 v2.11.9
+	github.com/littleli/nakova v0.0.0-20261230025548-fc148a981fd5
 	go.uber.org/zap v1.28.0
-	github.com/littleli/nakova v0.0.0
 )
 
 require (
@@ -173,5 +173,3 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	howett.net/plist v1.0.1 // indirect
 )
-
-replace github.com/littleli/nakova => ..

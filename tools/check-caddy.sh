@@ -4,6 +4,14 @@ check_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT HUP INT TERM
 
+# Exercise this checkout's core with its Caddy module. Published installs use
+# the versioned core dependency in caddy/go.mod, without a local replacement.
+(
+    cd "$scratch"
+    GOWORK=off go work init "$check_root" "$check_root/caddy"
+)
+export GOWORK="$scratch/go.work"
+
 module_tests() {
     test_label=$1
     cgo_setting=$2

@@ -37,6 +37,17 @@ On macOS, standard Homebrew library locations are checked automatically.
 
 Stop the server with Ctrl+C or SIGTERM.
 
+## Install with Go
+
+With Go and libgit2 installed:
+
+```sh
+go install github.com/littleli/nakova/cmd/nakova@latest
+nakova -repo project=/path/to/project
+```
+
+Ensure `$(go env GOPATH)/bin` is on your `PATH`, or use your configured `GOBIN`.
+
 ## Configuration
 
 Repeat `-repo` to serve multiple repositories:
@@ -133,22 +144,29 @@ CGO_ENABLED=0 go build -tags=highlight -o bin/nakova ./cmd/nakova
 ```
 
 Visitors can switch between highlighted and plain text in file and blame views.
+For a Go installation, use
+`go install -tags=highlight github.com/littleli/nakova/cmd/nakova@latest`, then
+start `nakova` with `-highlight`.
 
 ## Caddy
 
-To build the Caddy executable, use Go 1.27 or newer:
+Use Go 1.27 or newer and libgit2 1.9.x. Install xcaddy, then build Caddy with
+Nakova:
 
 ```sh
-make caddy
+go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7
+xcaddy build v2.11.9 --with github.com/littleli/nakova/caddy@latest
 ```
 
-Edit the repository paths in `caddy/Caddyfile.example`, then run:
+Edit the repository paths in the [example Caddyfile](caddy/Caddyfile.example),
+then run:
 
 ```sh
-./bin/caddy-nakova run --config caddy/Caddyfile.example --adapter caddyfile
+./caddy run --config /path/to/Caddyfile --adapter caddyfile
 ```
 
-See the [Caddy setup guide](caddy/README.md) for configuration options.
+From a source checkout, `make caddy` builds `bin/caddy-nakova` instead. See the
+[Caddy setup guide](caddy/README.md) for configuration and highlighting options.
 
 ## Development
 

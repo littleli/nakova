@@ -3,3 +3,5 @@ external/
 /dist/
 *.test
 validation-*.log
+/go.work
+/go.work.sum

@@ -120,3 +120,9 @@ names, sizes and SHA256 digests remained unchanged. No new release was created.
 Tag-creation and publication failure paths were exercised using temporary bare
 Git remotes and mocked GitHub responses; this hosted rehearsal intentionally
 used non-publishing mode.
+
+The first live automated publication, [v0.1.1](releases/v0.1.1.md), subsequently
+created both tags, pinned Caddy, validated on both native architectures and
+published all ten assets. It also exercised failed-job recovery after a draft
+visibility delay. A bounded read-after-create/publish visibility wait now handles
+that delay in future runs, with 13 coordinator/contract regression tests.

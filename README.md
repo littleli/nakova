@@ -16,9 +16,11 @@ Working repositories, bare repositories and linked worktrees are supported.
 
 ## Build and run
 
-From the project directory:
+Clone the project, then build and start the server:
 
 ```sh
+git clone https://github.com/littleli/nakova.git
+cd nakova
 CGO_ENABLED=0 go build -o bin/nakova ./cmd/nakova
 ./bin/nakova -repo project=/path/to/project
 ```

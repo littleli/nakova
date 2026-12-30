@@ -17,6 +17,8 @@ jobs:
       RELEASE_VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Trust checked-out workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: sh tools/release.sh "$RELEASE_VERSION"
       - name: Verify package checksums
         run: cd dist && sha256sum -c "nakova_${RELEASE_VERSION}_checksums.txt"

@@ -28,6 +28,8 @@ jobs:
       GOTOOLCHAIN: local
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Trust checked-out workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - name: Install native test dependencies
         run: apt-get update && apt-get install -y --no-install-recommends git libgit2-dev pkg-config curl
       - name: Verify native runner architecture
@@ -61,6 +63,8 @@ jobs:
       GOTOOLCHAIN: local
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Trust checked-out workspace
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: sh tools/release.sh ci
       - name: Verify package checksums
         run: cd dist && sha256sum -c nakova_ci_checksums.txt

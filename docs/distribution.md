@@ -59,8 +59,8 @@ is hosted in GitHub. `.github/workflows/release.yml` accepts a version on manual
 dispatch and uploads packages as workflow artifacts. It does not publish a
 GitHub Release or require write access to repository contents.
 
-These are configured workflows; local test runs do not establish that a remote
-GitHub Actions run has occurred. The current workspace has no Git remote.
+Workflow runs and downloadable artifacts are available under
+[GitHub Actions](https://github.com/littleli/nakova/actions).
 
 ## Clone transport decision
 

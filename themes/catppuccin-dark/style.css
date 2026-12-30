@@ -1,0 +1,21 @@
+/* Catppuccin Mocha palette: https://github.com/catppuccin/palette (MIT; see LICENSE). */
+/* Catppuccin Dark. Loaded after the embedded base stylesheet. */
+:root {
+  color-scheme: dark;
+  --background: #1e1e2e;
+  --foreground: #cdd6f4;
+  --muted: #bac2de;
+  --border: #45475a;
+  --surface: #181825;
+  --link: #89b4fa;
+  --accent: #313244;
+  --added: #a6e3a1;
+  --removed: #f38ba8;
+  --addition-background: #293c35;
+  --addition-foreground: #bcebb8;
+  --deletion-background: #432b3e;
+  --deletion-foreground: #ffc1d3;
+}
+.site-title { color: #cba6f7; }
+.repo-navigation [aria-current=page] { color: #cba6f7; }
+::selection { background: #45475a; color: #cdd6f4; }

@@ -1,0 +1,18 @@
+{{define "history-table"}}{{$view := .}}<div class="table-scroll"><table class="history">
+<thead><tr><th>Commit</th><th>Message</th><th>Author</th><th>Date</th></tr></thead>
+<tbody>{{range .History}}<tr><td class="mono"><a href="{{.URL}}">{{short .ID}}</a></td><td><a href="{{.URL}}">{{.Subject}}</a> {{range .Labels}}<a class="ref-label" href="{{.URL}}">{{.Name}}</a> {{end}}{{if .PathURL}} <a class="history-path" href="{{.PathURL}}" title="{{.Path}}">Browse path</a>{{end}}{{if $view.ExpandMessages}}<pre class="history-message">{{.Message}}</pre>{{end}}</td><td>{{.Author}}</td><td class="date">{{.Date}}</td></tr>{{else}}<tr><td colspan="4" class="empty">No commits on this page.</td></tr>{{end}}</tbody>
+</table></div>{{end}}
+{{define "log"}}{{template "history-filters" .}}{{template "history-table" .}}
+<nav class="pagination" aria-label="History pages">{{if .PreviousURL}}<a href="{{.PreviousURL}}" rel="prev">← Newer commits</a>{{end}}{{if .NextURL}}<a href="{{.NextURL}}" rel="next">Older commits →</a>{{end}}</nav>{{if .Message}}<p class="empty">{{.Message}}</p>{{end}}{{end}}
+
+{{define "history-filters"}}<form class="history-filters" method="get" action="/r/{{.Repository.Name}}/log">
+<div class="history-filter-row"><label>Revision <input name="ref" value="{{.Ref}}" list="history-revisions" spellcheck="false" required></label><datalist id="history-revisions">{{range .Refs}}<option value="{{.}}"></option>{{end}}</datalist>
+<label>Range <input name="range" value="{{.HistoryRange}}" placeholder="A..B or A...B" spellcheck="false"></label>
+<label>Path <input name="path" value="{{.Path}}" placeholder="Whole repository" spellcheck="false"></label></div>
+<div class="history-filter-row"><label>Search <select name="search"><option value="message" {{if eq .SearchField "message"}}selected{{end}}>Message</option><option value="author" {{if eq .SearchField "author"}}selected{{end}}>Author</option><option value="committer" {{if eq .SearchField "committer"}}selected{{end}}>Committer</option></select></label>
+<input type="search" name="q" aria-label="Search text" value="{{.SearchQuery}}" placeholder="Contains (case-insensitive)" maxlength="1024">
+<label><input type="checkbox" name="follow" value="1" {{if .Follow}}checked{{end}}> Follow file renames</label>
+<label><input type="checkbox" name="showmsg" value="1" {{if .ExpandMessages}}checked{{end}}> Full messages</label>
+<button type="submit">Filter</button><a href="/r/{{.Repository.Name}}/log?ref={{.Commit}}">Clear filters</a></div>
+<p class="muted history-help">Range overrides revision. Paths are literal; rename following accepts a single file. Search matches message text or identity names and emails.</p>
+</form>{{end}}

@@ -1,0 +1,5 @@
+{{define "index"}}<div class="page-heading"><h1>Repositories</h1><span class="muted">{{len .Repositories}} available</span></div>
+<div class="table-scroll"><table class="repository-list">
+  <thead><tr><th scope="col">Name</th><th scope="col">Description</th></tr></thead>
+  <tbody>{{range .Repositories}}<tr><td><a class="repo-name" href="{{.URL}}">{{.Name}}</a></td><td class="muted">{{.Description}}</td></tr>{{end}}</tbody>
+</table></div>{{end}}

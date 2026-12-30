@@ -1,0 +1,12 @@
+{{define "commit"}}<section class="commit-details">
+<h2>{{.CommitInfo.Subject}}</h2>
+<dl class="metadata">
+<dt>Commit</dt><dd class="mono">{{.CommitInfo.ID}}</dd>
+<dt>Author</dt><dd>{{.CommitInfo.Author}} &lt;{{.CommitInfo.Email}}&gt; · {{.CommitInfo.Date}}</dd>
+<dt>Committer</dt><dd>{{.CommitInfo.Committer}} &lt;{{.CommitInfo.CommitterEmail}}&gt; · {{.CommitInfo.CommitterDate}}</dd>
+<dt>Parents</dt><dd>{{range .ParentCommits}}{{if .URL}}<a class="parent-id mono" href="{{.URL}}">{{.Name}}</a>{{else}}<span class="parent-id mono">{{.Name}}</span>{{end}} {{else}}Root commit{{end}}</dd>
+</dl>
+<pre class="commit-message">{{.CommitInfo.Message}}</pre>
+{{if .Parents}}<details class="parent-selection"><summary>Compare against a parent</summary><ul>{{range .Parents}}<li><a class="mono" href="{{.URL}}">{{.Name}}</a></li>{{end}}</ul></details>{{end}}
+</section>
+{{if .CommitInfo.Shallow}}<p class="empty">{{.Message}}</p>{{else}}{{template "changes" .}}{{end}}{{end}}

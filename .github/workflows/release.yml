@@ -1,0 +1,26 @@
+name: Build release artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version label, for example 0.1.0
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    container: golang:1.27.3-trixie
+    env:
+      GOTOOLCHAIN: local
+      RELEASE_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sh tools/release.sh "$RELEASE_VERSION"
+      - name: Verify package checksums
+        run: cd dist && sha256sum -c "nakova_${RELEASE_VERSION}_checksums.txt"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nakova-release
+          path: dist/*

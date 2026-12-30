@@ -1,0 +1,14 @@
+{
+	admin off
+}
+
+http://localhost:8098 {
+	route {
+		nakova {
+			repo cgit /path/to/cgit
+			title "Source archive"
+			# theme /path/to/theme
+			# clone_url cgit https://example.com/cgit.git
+		}
+	}
+}

@@ -1,0 +1,38 @@
+{{define "diff"}}{{if .Message}}{{template "diff-controls" .}}<p class="empty">{{.Message}}</p>{{else}}{{template "changes" .}}{{end}}{{end}}
+
+{{define "diff-controls"}}<form class="diff-controls" method="get" action="/r/{{.Repository.Name}}/{{.Kind}}">
+<input type="hidden" name="ref" value="{{.Commit}}"><input type="hidden" name="path" value="{{.Path}}">
+{{if .SelectedParent}}<input type="hidden" name="parent" value="{{.SelectedParent}}">{{end}}
+{{if eq .Kind "diff"}}<label>From <input name="from" value="{{.Base}}" placeholder="First parent or empty tree" spellcheck="false"></label>{{end}}
+<label>Context <select name="context">{{$selected := .DiffContext}}{{range .ContextChoices}}<option value="{{.}}" {{if eq . $selected}}selected{{end}}>{{.}}</option>{{end}}</select></label>
+<label>Whitespace <select name="space"><option value="include" {{if eq .DiffWhitespace "include"}}selected{{end}}>Include</option><option value="change" {{if eq .DiffWhitespace "change"}}selected{{end}}>Ignore amount</option><option value="all" {{if eq .DiffWhitespace "all"}}selected{{end}}>Ignore all</option><option value="eol" {{if eq .DiffWhitespace "eol"}}selected{{end}}>Ignore at line end</option></select></label>
+<label>View <select name="view"><option value="unified" {{if eq .DiffMode "unified"}}selected{{end}}>Unified</option><option value="side" {{if eq .DiffMode "side"}}selected{{end}}>Side by side</option><option value="stat" {{if eq .DiffMode "stat"}}selected{{end}}>Stat only</option></select></label>
+<button type="submit">Apply</button></form>
+{{if .RawDiffURL}}<p class="diff-downloads"><a href="{{.RawDiffURL}}">Download raw diff</a>{{if .PatchURL}} · <a href="{{.PatchURL}}">Download commit patch</a>{{end}} <span class="muted">Downloads include whitespace changes and at least three context lines; commit patches contain the full commit.</span></p>{{end}}{{end}}
+
+{{define "changes"}}<section class="changes" aria-label="Changes">
+{{template "diff-controls" .}}
+<div class="change-summary"><span>{{len .Changes}} files changed</span><span class="added">+{{.Added}}</span><span class="removed">−{{.Removed}}</span></div>
+<p class="comparison muted">{{if .Base}}<code>{{short .Base}}</code>{{else}}Empty tree{{end}} → <code>{{short .Commit}}</code></p>
+{{if eq .DiffMode "stat"}}{{template "diff-stat" .}}{{else}}
+{{if .Changes}}<ul class="change-list">{{range .Changes}}<li><a href="#{{.Anchor}}">{{.NewPath}}</a> <span class="muted">{{.Status}}</span></li>{{end}}</ul>{{end}}
+{{$mode := .DiffMode}}
+{{range .Changes}}<article class="file-change" id="{{.Anchor}}">
+<header class="diff-heading"><div class="mono">{{if ne .OldPath .NewPath}}{{.OldPath}} → {{end}}{{.NewPath}}</div><span class="muted">{{.Status}}</span><span>{{if .OldURL}}<a href="{{.OldURL}}">Before</a> {{end}}{{if .NewURL}}<a href="{{.NewURL}}">After</a>{{end}}</span></header>
+<div class="diff-info mono muted">{{short .OldID}} → {{short .NewID}}{{if ne .OldMode .NewMode}} · mode {{.OldMode}} → {{.NewMode}}{{end}}</div>
+{{if .Binary}}<p class="empty">Binary file or file above the text diff size limit.</p>{{end}}
+{{if .Hunks}}<div class="source-scroll">{{if eq $mode "side"}}{{template "diff-side" .}}{{else}}{{template "diff-unified" .}}{{end}}</div>{{else if not .Binary}}<p class="empty">No text changes.</p>{{end}}
+</article>{{else}}<p class="empty">No changes.</p>{{end}}
+{{end}}</section>{{end}}
+
+{{define "diff-unified"}}<table class="diff-lines" aria-label="Unified diff"><tbody>
+{{range .Hunks}}<tr class="hunk"><td colspan="4"><pre>{{.Header}}</pre></td></tr>{{range .Lines}}<tr class="{{.Class}}"><td class="line-number">{{if .OldLine}}<a id="{{.OldAnchor}}" href="#{{.OldAnchor}}">{{.OldLine}}</a>{{end}}</td><td class="line-number">{{if .NewLine}}<a id="{{.NewAnchor}}" href="#{{.NewAnchor}}">{{.NewLine}}</a>{{end}}</td><td class="diff-prefix"><pre>{{.Prefix}}</pre></td><td class="line-content"><pre>{{.Text}}</pre></td></tr>{{end}}{{end}}
+</tbody></table>{{end}}
+
+{{define "diff-side"}}<table class="diff-side" aria-label="Side by side diff"><colgroup><col class="side-number"><col><col class="side-number"><col></colgroup><thead><tr><th colspan="2">Before</th><th colspan="2">After</th></tr></thead><tbody>
+{{range .Hunks}}<tr class="hunk"><td colspan="4"><pre>{{.Header}}</pre></td></tr>{{range .SideRows}}<tr>
+{{template "diff-side-cell" .Old}}{{template "diff-side-cell" .New}}
+</tr>{{end}}{{end}}</tbody></table>{{end}}
+{{define "diff-side-cell"}}<td class="line-number {{.Class}}">{{if .Number}}<a id="{{.Anchor}}" href="#{{.Anchor}}">{{.Number}}</a>{{end}}</td><td class="side-code {{if .Number}}{{.Class}}{{else}}gap{{end}}">{{if .Number}}<pre>{{.Text}}</pre>{{if .Note}}<span class="diff-note">{{.Note}}</span>{{end}}{{end}}</td>{{end}}
+
+{{define "diff-stat"}}<div class="table-scroll"><table class="diff-stat"><thead><tr><th>File</th><th>Status</th><th>Added</th><th>Removed</th><th>Source</th></tr></thead><tbody>{{range .Changes}}<tr id="{{.Anchor}}"><td class="mono">{{if ne .OldPath .NewPath}}{{.OldPath}} → {{end}}{{.NewPath}}</td><td>{{.Status}}</td><td class="added">{{if .Binary}}Binary{{else}}+{{.Added}}{{end}}</td><td class="removed">{{if not .Binary}}−{{.Removed}}{{end}}</td><td>{{if .OldURL}}<a href="{{.OldURL}}">Before</a> {{end}}{{if .NewURL}}<a href="{{.NewURL}}">After</a>{{end}}</td></tr>{{else}}<tr><td colspan="5" class="empty">No changes.</td></tr>{{end}}</tbody></table></div>{{end}}

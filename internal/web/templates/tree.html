@@ -1,0 +1,10 @@
+{{define "tree"}}<div class="table-scroll"><table class="tree">
+  <thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Mode</th><th scope="col">Object</th><th scope="col">History</th></tr></thead>
+  <tbody>
+  {{if .ParentURL}}<tr><td><a href="{{.ParentURL}}">../</a></td><td></td><td></td><td></td><td></td></tr>{{end}}
+  {{range .Entries}}<tr>
+    <td class="entry-name">{{if .URL}}<a href="{{.URL}}">{{.Name}}{{if eq .Kind "directory"}}/{{end}}</a>{{else}}<span>{{.Name}}</span>{{end}}</td>
+    <td class="muted">{{.Kind}}</td><td class="mono muted">{{octal .Mode}}</td><td class="mono muted" title="{{.ID}}">{{short .ID}}</td><td><a href="{{.HistoryURL}}">Log</a></td>
+  </tr>{{else}}<tr><td colspan="5" class="empty">This directory is empty.</td></tr>{{end}}
+  </tbody>
+</table></div>{{end}}

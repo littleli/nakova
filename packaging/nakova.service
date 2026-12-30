@@ -1,0 +1,15 @@
+[Unit]
+Description=Nakova Git browser
+After=network.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/usr/local/bin/nakova -listen 127.0.0.1:8080 -repo project=/srv/git/project.git
+Restart=on-failure
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

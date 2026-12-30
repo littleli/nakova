@@ -1,0 +1,6 @@
+.git
+bin
+dist
+external
+*.test
+.DS_Store

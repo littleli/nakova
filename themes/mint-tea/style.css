@@ -1,0 +1,23 @@
+/* Mint Tea. Loaded after the embedded base stylesheet. */
+:root {
+  color-scheme: light;
+  --background: #f6faf5;
+  --foreground: #253c34;
+  --muted: #526b60;
+  --border: #b7cec0;
+  --surface: #eaf2e9;
+  --link: #21664f;
+  --accent: #d4e8d9;
+  --added: #28632f;
+  --removed: #a62f49;
+  --addition-background: #dcefdc;
+  --addition-foreground: #244e29;
+  --deletion-background: #f5dfe5;
+  --deletion-foreground: #85253b;
+}
+.site-header { border-bottom-color: #3e765c; }
+.site-title { color: #295e47; }
+button { background: #dcebdc; border-color: #9cbaa5; }
+button:hover { background: #cee3d0; }
+.repo-navigation [aria-current=page] { color: #295e47; }
+::selection { background: #c4dfca; color: #203d2c; }

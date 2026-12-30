@@ -1,0 +1,6 @@
+{{define "about"}}<section class="overview-section about">
+<h2>About {{.Repository.Name}}</h2>
+{{if .About.Path}}<p class="muted"><a href="{{.About.SourceURL}}">{{.About.Path}}</a> at <span class="mono">{{short .Commit}}</span></p>{{end}}
+{{if .Message}}<p class="empty">{{.Message}}</p>{{end}}
+{{if .About.HTML}}<article class="markdown">{{.About.HTML}}</article>{{else if .About.Text}}<pre class="readme-text">{{.About.Text}}</pre>{{end}}
+</section>{{end}}

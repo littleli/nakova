@@ -1,0 +1,63 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · {{.SiteTitle}}</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  {{if .FeedURL}}<link rel="alternate" type="application/atom+xml" title="Commit history" href="{{.FeedURL}}">{{end}}
+  {{if .ThemeCSS}}<link rel="stylesheet" href="/assets/theme.css">{{end}}
+</head>
+<body>
+{{template "header" .}}
+<main id="content">
+  {{if eq .Kind "index"}}{{template "index" .}}
+  {{else if eq .Kind "summary"}}{{template "repository" .}}{{template "summary" .}}
+  {{else if eq .Kind "refs"}}{{template "repository" .}}{{template "refs" .}}
+  {{else if eq .Kind "tag"}}{{template "repository" .}}{{template "tag" .}}
+  {{else if eq .Kind "about"}}{{template "repository" .}}{{template "about" .}}
+  {{else if eq .Kind "tree"}}{{template "repository" .}}{{template "tree" .}}
+  {{else if eq .Kind "file"}}{{template "repository" .}}{{template "file" .}}
+  {{else if eq .Kind "blame"}}{{template "repository" .}}{{template "blame" .}}
+  {{else if eq .Kind "log"}}{{template "repository" .}}{{template "log" .}}
+  {{else if eq .Kind "commit"}}{{template "repository" .}}{{template "commit" .}}
+  {{else if eq .Kind "diff"}}{{template "repository" .}}{{template "diff" .}}
+  {{else}}{{template "error" .}}{{end}}
+</main>
+{{template "footer" .}}
+</body>
+</html>{{end}}
+
+{{define "header"}}<header class="site-header">
+  <a class="site-title" href="/">{{.SiteTitle}}</a>
+  <span class="site-caption">Git repositories</span>
+ {{template "theme-selector" .}}
+</header>{{end}}
+
+{{define "footer"}}<footer class="site-footer">Browse the source.</footer>{{end}}
+
+{{define "repository"}}<section class="repo-header" aria-label="Repository">
+  <div class="repo-heading"><h1><a href="{{.Repository.URL}}">{{.Repository.Name}}</a></h1>
+    {{if .Commit}}<span class="commit" title="{{.Commit}}">{{short .Commit}}</span>{{end}}</div>
+  {{if .Repository.Description}}<p class="muted">{{.Repository.Description}}</p>{{end}}
+  {{if .Repository.CloneURL}}<p class="clone-url"><span class="muted">Clone</span> <code>{{.Repository.CloneURL}}</code></p>{{end}}
+  {{if and (ne .Kind "tag") (ne .Kind "log")}}<form class="ref-form" action="/r/{{.Repository.Name}}/{{.Kind}}" method="get">
+    <input type="hidden" name="path" value="{{.Path}}">
+    {{if .CompareFrom}}<input type="hidden" name="from" value="{{.Base}}">{{end}}
+    {{if .DiffMode}}<input type="hidden" name="context" value="{{.DiffContext}}"><input type="hidden" name="space" value="{{.DiffWhitespace}}"><input type="hidden" name="view" value="{{.DiffMode}}">{{end}}
+    {{if .SelectedParent}}<input type="hidden" name="parent" value="{{.SelectedParent}}">{{end}}
+    <label for="ref">Revision</label>
+    <input id="ref" name="ref" value="{{.Ref}}" list="revisions" spellcheck="false" autocomplete="off" required>
+    <datalist id="revisions">{{range .Refs}}<option value="{{.}}"></option>{{end}}</datalist>
+    <button type="submit">Browse</button>
+  </form>{{end}}
+</section>
+<nav class="repo-navigation" aria-label="Repository pages">{{range .Navigation}}<a href="{{.URL}}" {{if .Active}}aria-current="page"{{end}}>{{.Name}}</a>{{end}}{{if .FeedURL}}<a href="{{.FeedURL}}" type="application/atom+xml">Atom</a>{{end}}{{if .Snapshots}}<span class="snapshot-links">Snapshot: {{range .Snapshots}}<a href="{{.URL}}">{{.Name}}</a> {{end}}</span>{{end}}</nav>
+{{if .Breadcrumbs}}<nav class="breadcrumbs" aria-label="Breadcrumb">{{range $i, $part := .Breadcrumbs}}{{if $i}}<span aria-hidden="true"> / </span>{{end}}{{if $part.URL}}<a href="{{$part.URL}}">{{$part.Name}}</a>{{else}}<span aria-current="page">{{$part.Name}}</span>{{end}}{{end}}</nav>{{end}}{{end}}
+
+{{define "theme-selector"}}<form class="theme-selector" action="/theme" method="post">
+  <input type="hidden" name="next" value="{{.ThemeNext}}">
+  <label for="theme">Theme</label>
+  <select id="theme" name="theme">{{range .Themes}}<option value="{{.ID}}" {{if .Selected}}selected{{end}}>{{.Name}}</option>{{end}}</select>
+  <button type="submit">Apply</button>
+</form>{{end}}

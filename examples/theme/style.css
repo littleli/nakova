@@ -1,0 +1,17 @@
+/* Loaded after the embedded stylesheet. No asset compilation is required. */
+:root {
+  color-scheme: light;
+  --background: #fffcf5;
+  --foreground: #333025;
+  --muted: #756d5d;
+  --border: #ded7c6;
+  --surface: #f6f0e2;
+  --link: #80541a;
+  --accent: #f4e3b7;
+  --added: #35612b;
+  --removed: #a1263c;
+  --addition-background: #e3edd8;
+  --addition-foreground: #294d23;
+  --deletion-background: #f5dce2;
+  --deletion-foreground: #822039;
+}

@@ -1,0 +1,21 @@
+/* Catppuccin Latte palette: https://github.com/catppuccin/palette (MIT; see LICENSE). */
+/* Catppuccin Light. Loaded after the embedded base stylesheet. */
+:root {
+  color-scheme: light;
+  --background: #eff1f5;
+  --foreground: #4c4f69;
+  --muted: #5c5f77;
+  --border: #bcc0cc;
+  --surface: #e6e9ef;
+  --link: #8839ef;
+  --accent: #dce0e8;
+  --added: #286e1c;
+  --removed: #b00d30;
+  --addition-background: #dae9d5;
+  --addition-foreground: #254d1a;
+  --deletion-background: #f3d9e0;
+  --deletion-foreground: #8c0c27;
+}
+.site-title { color: #8839ef; }
+.repo-navigation [aria-current=page] { color: #8839ef; }
+::selection { background: #ccd0da; color: #4c4f69; }

@@ -1,0 +1,27 @@
+/* Cyberpunk 2077. Loaded after the embedded base stylesheet. */
+:root {
+  color-scheme: dark;
+  --background: #0c1018;
+  --foreground: #e6edf2;
+  --muted: #9cafbe;
+  --border: #384456;
+  --surface: #161e2b;
+  --link: #71edff;
+  --accent: #283c50;
+  --added: #a9ee86;
+  --removed: #ff92a7;
+  --addition-background: #173422;
+  --addition-foreground: #c8fbb5;
+  --deletion-background: #401c2c;
+  --deletion-foreground: #ffd3dc;
+}
+body { --font: var(--mono); }
+.site-header { border-bottom: 3px solid #fcee0a; }
+.site-title { color: #fcee0a; text-transform: uppercase; letter-spacing: -.03em; }
+.site-caption { color: #fcee0a; letter-spacing: .1em; text-transform: uppercase; font-size: 11px; }
+.repo-navigation [aria-current=page] { color: #fcee0a; box-shadow: 0 2px 0 #fcee0a; }
+button { color: #0c1018; background: #fcee0a; border-color: #fcee0a; border-radius: 0; font-weight: 600; }
+button:hover { background: #71edff; border-color: #71edff; }
+input, select, .table-scroll, .source-scroll, .file-change { border-radius: 0; }
+.diff-heading { border-left: 3px solid #fcee0a; }
+::selection { color: #0c1018; background: #fcee0a; }

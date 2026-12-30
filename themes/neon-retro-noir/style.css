@@ -1,0 +1,25 @@
+/* Neon Retro Noir. Loaded after the embedded base stylesheet. */
+:root {
+  color-scheme: dark;
+  --background: #080910;
+  --foreground: #e3def5;
+  --muted: #aaa4bf;
+  --border: #38334e;
+  --surface: #121321;
+  --link: #72e9ff;
+  --accent: #2c2844;
+  --added: #a2f3c4;
+  --removed: #ff9fc6;
+  --addition-background: #12342c;
+  --addition-foreground: #b2f6d2;
+  --deletion-background: #3b1a2e;
+  --deletion-foreground: #ffd0e2;
+}
+body { --font: var(--mono); }
+.site-header { border-bottom-color: #ff73d2; box-shadow: 0 1px 0 #72e9ff; }
+.site-title { color: #ff9fdb; text-shadow: -1px 0 #a1327c, 1px 0 #236b89; }
+.site-caption, th { text-transform: uppercase; letter-spacing: .08em; }
+.repo-navigation [aria-current=page] { color: #ff9fdb; }
+.repo-navigation a[aria-current=page]::after { content: "_"; color: #72e9ff; }
+button:hover { border-color: #ff73d2; }
+::selection { color: #080910; background: #ff9fdb; }

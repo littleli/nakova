@@ -1,0 +1,70 @@
+name: Validate
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    name: Linux ${{ matrix.arch }} cache and Caddy race validation
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+            machine: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+            machine: aarch64
+    runs-on: ${{ matrix.runner }}
+    container: golang:1.27.3-trixie
+    defaults:
+      run:
+        shell: bash
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install native test dependencies
+        run: apt-get update && apt-get install -y --no-install-recommends git libgit2-dev pkg-config curl
+      - name: Verify native runner architecture
+        run: |
+          uname -sm
+          go version
+          test "$(uname -m)" = "${{ matrix.machine }}"
+          test "$(go env GOHOSTARCH)" = "${{ matrix.arch }}"
+          if [ "${{ matrix.arch }}" = amd64 ]; then
+            grep -m 1 '^vendor_id[[:space:]]*:' /proc/cpuinfo
+          fi
+      - name: ABI, backend, HTTP, race, vet and TCP checks
+        run: sh tools/check-linux.sh 2>&1 | tee validation-backend.log
+      - name: Caddy module, concurrent reloads and race-instrumented live server
+        run: sh tools/check-caddy.sh 2>&1 | tee validation-caddy.log
+      - name: Full cgit history hunk and snapshot parity against Git
+        timeout-minutes: 25
+        run: sh tools/check-git-parity.sh 2>&1 | tee validation-git-parity.log
+      - name: Upload validation logs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: validation-linux-${{ matrix.arch }}
+          path: validation-*.log
+          if-no-files-found: ignore
+          retention-days: 14
+  packages:
+    runs-on: ubuntu-24.04
+    container: golang:1.27.3-trixie
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: sh tools/release.sh ci
+      - name: Verify package checksums
+        run: cd dist && sha256sum -c nakova_ci_checksums.txt
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: nakova-packages
+          path: dist/*

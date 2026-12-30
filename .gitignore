@@ -1,0 +1,5 @@
+external/
+/bin/
+/dist/
+*.test
+validation-*.log

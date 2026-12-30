@@ -1,0 +1,66 @@
+goos: darwin
+goarch: arm64
+pkg: nakova/internal/web
+cpu: Apple M2
+BenchmarkMainRoutes/index-8         	   15846	     18380 ns/op	   15281 B/op	     200 allocs/op
+BenchmarkMainRoutes/index-8         	   16210	     18486 ns/op	   15281 B/op	     200 allocs/op
+BenchmarkMainRoutes/index-8         	   16272	     18515 ns/op	   15281 B/op	     200 allocs/op
+BenchmarkMainRoutes/summary-8       	      13	  21614401 ns/op	  638636 B/op	   13462 allocs/op
+BenchmarkMainRoutes/summary-8       	      13	  21690144 ns/op	  638378 B/op	   13461 allocs/op
+BenchmarkMainRoutes/summary-8       	      13	  21731583 ns/op	  638441 B/op	   13461 allocs/op
+BenchmarkMainRoutes/refs-8          	      26	  11437657 ns/op	  639599 B/op	   15926 allocs/op
+BenchmarkMainRoutes/refs-8          	      25	  11413768 ns/op	  639545 B/op	   15925 allocs/op
+BenchmarkMainRoutes/refs-8          	      25	  11418012 ns/op	  639603 B/op	   15925 allocs/op
+BenchmarkMainRoutes/tag-8           	     980	    307295 ns/op	   48430 B/op	     908 allocs/op
+BenchmarkMainRoutes/tag-8           	     975	    306800 ns/op	   48424 B/op	     908 allocs/op
+BenchmarkMainRoutes/tag-8           	    1023	    308157 ns/op	   48417 B/op	     908 allocs/op
+BenchmarkMainRoutes/tree-8          	     168	   1790395 ns/op	  433204 B/op	   10791 allocs/op
+BenchmarkMainRoutes/tree-8          	     165	   1794752 ns/op	  433237 B/op	   10791 allocs/op
+BenchmarkMainRoutes/tree-8          	     166	   1790170 ns/op	  433241 B/op	   10791 allocs/op
+BenchmarkMainRoutes/file-8          	      56	   5242768 ns/op	 1966293 B/op	   50844 allocs/op
+BenchmarkMainRoutes/file-8          	      56	   5267736 ns/op	 1966160 B/op	   50844 allocs/op
+BenchmarkMainRoutes/file-8          	      55	   5255972 ns/op	 1966253 B/op	   50844 allocs/op
+BenchmarkMainRoutes/raw-8           	     480	    620364 ns/op	  179615 B/op	     211 allocs/op
+BenchmarkMainRoutes/raw-8           	     488	    613682 ns/op	  179610 B/op	     211 allocs/op
+BenchmarkMainRoutes/raw-8           	     483	    617398 ns/op	  179610 B/op	     211 allocs/op
+BenchmarkMainRoutes/history-8       	      13	  21613359 ns/op	  515040 B/op	   13566 allocs/op
+BenchmarkMainRoutes/history-8       	      13	  21841305 ns/op	  515181 B/op	   13567 allocs/op
+BenchmarkMainRoutes/history-8       	      13	  21742798 ns/op	  514944 B/op	   13565 allocs/op
+BenchmarkMainRoutes/file-history-8  	       6	  50452799 ns/op	 5979866 B/op	  167960 allocs/op
+BenchmarkMainRoutes/file-history-8  	       5	  50239783 ns/op	 5978892 B/op	  167956 allocs/op
+BenchmarkMainRoutes/file-history-8  	       6	  50550340 ns/op	 5979521 B/op	  167959 allocs/op
+BenchmarkMainRoutes/follow-history-8         	       5	  52022017 ns/op	 5002414 B/op	  152957 allocs/op
+BenchmarkMainRoutes/follow-history-8         	       5	  51616067 ns/op	 4990896 B/op	  152955 allocs/op
+BenchmarkMainRoutes/follow-history-8         	       5	  51865483 ns/op	 4991273 B/op	  152955 allocs/op
+BenchmarkMainRoutes/commit-8                 	     126	   2325456 ns/op	  319315 B/op	    6082 allocs/op
+BenchmarkMainRoutes/commit-8                 	     127	   2345049 ns/op	  319386 B/op	    6082 allocs/op
+BenchmarkMainRoutes/commit-8                 	     126	   2345083 ns/op	  319293 B/op	    6082 allocs/op
+BenchmarkMainRoutes/diff-8                   	     100	   2528483 ns/op	  309032 B/op	    5951 allocs/op
+BenchmarkMainRoutes/diff-8                   	     100	   2528132 ns/op	  309054 B/op	    5951 allocs/op
+BenchmarkMainRoutes/diff-8                   	     100	   2549073 ns/op	  309119 B/op	    5952 allocs/op
+BenchmarkMainRoutes/side-8                   	     100	   2616663 ns/op	  359088 B/op	    6451 allocs/op
+BenchmarkMainRoutes/side-8                   	     100	   2606342 ns/op	  359057 B/op	    6451 allocs/op
+BenchmarkMainRoutes/side-8                   	     100	   2625804 ns/op	  359036 B/op	    6451 allocs/op
+BenchmarkMainRoutes/stat-8                   	     130	   2292009 ns/op	  142977 B/op	    3606 allocs/op
+BenchmarkMainRoutes/stat-8                   	     129	   2305320 ns/op	  142965 B/op	    3606 allocs/op
+BenchmarkMainRoutes/stat-8                   	     129	   2295842 ns/op	  142975 B/op	    3606 allocs/op
+BenchmarkMainRoutes/blame-8                  	       2	 172423188 ns/op	 7563864 B/op	  152999 allocs/op
+BenchmarkMainRoutes/blame-8                  	       2	 175436208 ns/op	 7561696 B/op	  152997 allocs/op
+BenchmarkMainRoutes/blame-8                  	       2	 179501938 ns/op	 7561188 B/op	  152989 allocs/op
+BenchmarkMainRoutes/atom-8                   	      26	  11103710 ns/op	  233675 B/op	    1758 allocs/op
+BenchmarkMainRoutes/atom-8                   	      26	  11047889 ns/op	  233785 B/op	    1759 allocs/op
+BenchmarkMainRoutes/atom-8                   	      26	  11015657 ns/op	  233798 B/op	    1759 allocs/op
+BenchmarkMainRoutes/rawdiff-8                	     218	   1375164 ns/op	   43713 B/op	     776 allocs/op
+BenchmarkMainRoutes/rawdiff-8                	     218	   1369543 ns/op	   43711 B/op	     776 allocs/op
+BenchmarkMainRoutes/rawdiff-8                	     218	   1373750 ns/op	   43714 B/op	     776 allocs/op
+BenchmarkMainRoutes/patch-8                  	     217	   1374082 ns/op	   58302 B/op	     806 allocs/op
+BenchmarkMainRoutes/patch-8                  	     216	   1384067 ns/op	   58304 B/op	     806 allocs/op
+BenchmarkMainRoutes/patch-8                  	     216	   1376411 ns/op	   58305 B/op	     806 allocs/op
+BenchmarkMainRoutes/tar-gz-8                 	      21	  13434752 ns/op	 1670573 B/op	    6658 allocs/op
+BenchmarkMainRoutes/tar-gz-8                 	      21	  13381407 ns/op	 1670748 B/op	    6658 allocs/op
+BenchmarkMainRoutes/tar-gz-8                 	      21	  13385728 ns/op	 1670634 B/op	    6658 allocs/op
+BenchmarkMainRoutes/zip-8                    	      22	  12441837 ns/op	 1282475 B/op	    7400 allocs/op
+BenchmarkMainRoutes/zip-8                    	      22	  12412938 ns/op	 1430568 B/op	    7403 allocs/op
+BenchmarkMainRoutes/zip-8                    	      22	  12405621 ns/op	 1578508 B/op	    7406 allocs/op
+PASS
+ok  	nakova/internal/web	26.083s

@@ -1,0 +1,12 @@
+{{define "reference-table"}}<div class="table-scroll"><table class="references">
+<thead><tr><th scope="col">Name</th><th scope="col">Target</th><th scope="col">Message</th><th scope="col">Date</th><th scope="col">Download</th></tr></thead>
+<tbody>{{range .}}<tr><td class="mono">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</td>
+<td class="mono" title="{{.TargetID}}">{{if .CommitURL}}<a href="{{.CommitURL}}">{{short .TargetID}}</a>{{else}}{{.Type}} {{short .TargetID}}{{end}}</td>
+<td>{{.Subject}}</td><td class="date">{{.Date}}</td><td class="ref-downloads">{{range .Snapshots}}<a href="{{.URL}}">{{.Name}}</a> {{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">No references to show.</td></tr>{{end}}</tbody>
+</table></div>{{end}}
+
+{{define "refs"}}<p class="muted">{{.Message}}</p>
+<section class="overview-section"><h2>Branches</h2>{{template "reference-table" .Branches}}</section>
+<section class="overview-section"><h2>Tags</h2>{{template "reference-table" .Tags}}</section>
+<nav class="pagination" aria-label="Reference pages">{{if .PreviousURL}}<a href="{{.PreviousURL}}" rel="prev">← Previous refs</a>{{end}}{{if .NextURL}}<a href="{{.NextURL}}" rel="next">More refs →</a>{{end}}</nav>{{end}}

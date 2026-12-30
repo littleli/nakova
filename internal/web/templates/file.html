@@ -1,0 +1,12 @@
+{{define "file"}}<div class="file-heading">
+  <div><span class="mono muted" title="{{.File.ID}}">{{short .File.ID}}</span><span class="muted"> · {{.File.Size}} bytes</span></div>
+  <span><a href="{{.HistoryURL}}">History</a>{{if and (not .File.Binary) (not .File.TooLarge)}} · <a href="{{.BlameURL}}">Blame</a>{{end}} · <a class="download" href="{{.RawURL}}">Download raw</a></span>
+</div>
+{{template "source-controls" .}}
+{{if .File.Binary}}<p class="empty">Binary or non-UTF-8 file. Download the raw file to view its contents.</p>
+{{else if .File.TooLarge}}<p class="empty">This file is too large to display. Its raw download is available.</p>
+{{else if not .File.Lines}}<p class="empty">This file is empty.</p>
+{{else}}<div class="source-scroll"><table class="source" aria-label="File contents"><tbody>{{range .File.Lines}}<tr id="L{{.Number}}"><td class="line-number"><a href="#L{{.Number}}" aria-label="Line {{.Number}}">{{.Number}}</a></td><td class="line-content"><pre>{{template "source-text" .}}</pre></td></tr>{{end}}</tbody></table></div>{{end}}{{end}}
+
+{{define "source-controls"}}{{if .HighlightURL}}<p class="source-controls muted">{{.File.Language}} · <a href="{{.HighlightURL}}" {{if .File.Highlighted}}aria-current="true"{{end}}>Highlight</a> · <a href="{{.PlainURL}}" {{if not .File.Highlighted}}aria-current="true"{{end}}>Plain text</a></p>{{end}}{{end}}
+{{define "source-text"}}{{if .HTML}}{{.HTML}}{{else}}{{.Text}}{{end}}{{end}}

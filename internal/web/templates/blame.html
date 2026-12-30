@@ -1,0 +1,6 @@
+{{define "blame"}}<div class="file-heading"><h2>Blame</h2><span><a href="{{.FileURL}}">File</a> · <a href="{{.HistoryURL}}">History</a> · <a href="{{.RawURL}}">Download raw</a></span></div>
+{{template "source-controls" .}}
+<p class="muted blame-profile">Profile: Myers; indent heuristic off. Boundary commits are marked ^.</p>
+{{if not .Blame}}<p class="empty">This file is empty.</p>{{else}}<div class="source-scroll"><table class="source blame" aria-label="Blame"><thead><tr><th>Commit</th><th>Author</th><th>Original</th><th>Line</th><th>Source</th></tr></thead><tbody>
+{{range .Blame}}<tr id="L{{.Number}}"><td class="blame-commit" title="{{.Summary}}">{{if .ShowOrigin}}<a href="{{.CommitURL}}">{{short .Commit}}</a>{{if .Boundary}} <span class="muted" title="Boundary commit">^</span>{{end}}{{end}}</td><td class="blame-author" title="{{.Date}}">{{if .ShowOrigin}}{{.Author}}{{end}}</td><td class="blame-original"><a href="{{.OriginalURL}}" title="Open original file line">{{.OriginalLine}}</a></td><td class="line-number"><a href="#L{{.Number}}">{{.Number}}</a></td><td class="line-content"><pre>{{template "source-text" .Source}}</pre></td></tr>{{end}}
+</tbody></table></div>{{end}}{{end}}

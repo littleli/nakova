@@ -1,0 +1,8 @@
+{{define "summary"}}<section class="overview-section">
+<h2>Recent branches <a class="section-more" href="/r/{{.Repository.Name}}/refs">All refs →</a></h2>
+{{template "reference-table" .Branches}}
+</section>
+<section class="overview-section"><h2>Recent tags</h2>{{template "reference-table" .Tags}}</section>
+<section class="overview-section"><h2>Recent commits {{if .Commit}}<a class="section-more" href="/r/{{.Repository.Name}}/log?ref={{.Commit}}">History →</a>{{end}}</h2>
+{{if .Commit}}{{template "history-table" .}}{{else}}<p class="empty">This repository has no commits on HEAD yet.</p>{{end}}
+</section>{{end}}

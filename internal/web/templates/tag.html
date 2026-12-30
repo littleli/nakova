@@ -1,0 +1,10 @@
+{{define "tag"}}<section class="overview-section">
+<h2>Tag {{.Tag.Name}}</h2>
+<dl class="metadata"><dt>Kind</dt><dd>{{if .Tag.Annotated}}Annotated tag{{else}}Lightweight tag{{end}}</dd>
+<dt>Object</dt><dd class="mono">{{.Tag.ID}}</dd>
+<dt>Target</dt><dd class="mono">{{.Tag.Type}} {{if .Tag.CommitURL}}<a href="{{.Tag.CommitURL}}">{{.Tag.TargetID}}</a>{{else}}{{.Tag.TargetID}}{{end}}</dd>
+{{if or .Tag.Tagger .Tag.Email}}<dt>Tagger</dt><dd>{{.Tag.Tagger}} &lt;{{.Tag.Email}}&gt;</dd>{{end}}{{if .Tag.TaggerDate}}<dt>Date</dt><dd>{{.Tag.TaggerDate}}</dd>{{end}}
+</dl>
+{{if .Tag.Annotated}}<pre class="commit-message">{{.Tag.Message}}</pre>{{end}}
+{{if ne .Tag.Type "commit"}}<p class="empty">This tag points to a {{.Tag.Type}}. Commit browsing and snapshots are unavailable for this target.</p>{{end}}
+</section>{{end}}

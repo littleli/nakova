@@ -1,5 +1,9 @@
 # Public module installation validation
 
+For the released module versions and binary archives, see
+[v0.1.0 validation](releases/v0.1.0.md). The results below record the original
+public-module installation run before version tags were created.
+
 The public modules are `github.com/littleli/nakova` and
 `github.com/littleli/nakova/caddy`. Neither module has a local `replace`
 directive. Caddy requires the published core revision

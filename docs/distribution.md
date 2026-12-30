@@ -34,6 +34,11 @@ The example binds to loopback for use with a reverse proxy.
 
 ## Release packages
 
+[v0.1.0 downloads](https://github.com/littleli/nakova/releases/tag/v0.1.0)
+include both profiles for all four targets. See the
+[release validation report](releases/v0.1.0.md) for module tags, native tagged
+installation checks and asset provenance.
+
 ```sh
 sh tools/release.sh v0.1.0
 # or: make release VERSION=v0.1.0
